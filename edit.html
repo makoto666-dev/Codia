@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Codia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+      <div class="header-inner">
+          <h1 class="sub-title">Codia</h1>
+          <nav>
+              <a href="view.html" class="link">←戻る</a>
+          </nav>
+      </div>
+   </header>
+
+   <h2 class="song-title">恋 / 星野源</h2>
+
+   <div class="score-card">
+
+        <div class="measure">
+
+            <div class="chord editable">C</div>
+            <div class="lyric">営</div>
+
+        </div>
+
+        <div class="measure">
+
+            <div class="chord editable">F</div>
+            <div class="lyric">みの</div>
+        
+        </div>
+
+        <div class="measure">
+
+            <div class="chord editable">Em</div>
+            <div class="lyric">街</div>
+        
+        </div>
+
+        <div class="measure">
+
+            <div class="chord editable">G</div>
+        
+        </div>
+
+    </div>
+
+   <div id="selectModal" class="modal hidden">
+    
+       <div class="modal-content">
+
+           <button id="closeSelectModal">×</button>
+
+           <h3>コードを選択</h3>
+              <div id="chordGrid">
+                
+              </div>
+        </div>
+
+    </div>
+
+   <button id="saveBtn">保存</button>
+
+   <script src="edit.js"></script>
+
+</div>
+</body>
+</html>
