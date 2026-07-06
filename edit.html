@@ -10,7 +10,7 @@
 <div class="container">
 
     <header>
-      <div class="header-inner">
+      <div class="header-inner"> 
           <h1 class="sub-title">Codia</h1>
           <nav>
               <a href="view.html" class="link">←戻る</a>
@@ -20,36 +20,7 @@
 
    <h2 class="song-title">恋 / 星野源</h2>
 
-   <div class="score-card">
-
-        <div class="measure">
-
-            <div class="chord editable">C</div>
-            <div class="lyric">営</div>
-
-        </div>
-
-        <div class="measure">
-
-            <div class="chord editable">F</div>
-            <div class="lyric">みの</div>
-        
-        </div>
-
-        <div class="measure">
-
-            <div class="chord editable">Em</div>
-            <div class="lyric">街</div>
-        
-        </div>
-
-        <div class="measure">
-
-            <div class="chord editable">G</div>
-        
-        </div>
-
-    </div>
+   <div class="score-card" id="scoreContainer"></div>
 
    <div id="selectModal" class="modal hidden">
     
@@ -64,6 +35,8 @@
         </div>
 
     </div>
+
+    <button id="addMeasureBtn"> + コードを追加</button>
 
    <button id="saveBtn">保存</button>
 
