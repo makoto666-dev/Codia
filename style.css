@@ -220,6 +220,12 @@ h1, h2, p{
     position: relative;
 }
 
+.chord-image{
+    width:180px;
+    display:block;
+    margin: 20px auto;
+}
+
 #closeModal{
     position: absolute;
     top: 10px;
