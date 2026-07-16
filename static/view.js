@@ -16,27 +16,28 @@ function displayScore() {
             <div class="lyric">${item.lyric}</div>
         `;
 
-        //クリックイベント
-        const chordElement = measure.querySelector(".chord");
-
-        chordElement.addEventListener("click", () => {
-
-            const chordName = chordElement.textContent;
-            const image = document.getElementById("chordImage");
-
-            document.getElementById("modalTitle").textContent = chordName + " の押さえ方";
-
-            image.src = `chords/${chordName}.png`;
-
-            document.getElementById("chordModal").classList.remove("hidden");
-
-        });
-
-        scoreContainer.appendChild(measure);
+    scoreContainer.appendChild(measure);
     });
 }
 
 displayScore();
+
+document.querySelectorAll(".chord").forEach(chord => {
+
+    chord.addEventListener("click", () => {
+
+        const chordName = chord.textContent;
+        const chordImage = document.getElementById("chordImage");
+
+        document.getElementById("modalTitle").textContent = chordName + " の押さえ方";
+
+        chordImage.innerHTML = generateChordSVG(chordName);
+
+        document.getElementById("chordModal").classList.remove("hidden");
+
+    });
+
+});
 
 document.getElementById("closeModal").addEventListener("click", () => {
 
