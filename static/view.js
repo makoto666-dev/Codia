@@ -31,7 +31,7 @@ document.querySelectorAll(".chord").forEach(chord => {
 
         document.getElementById("modalTitle").textContent = chordName + " の押さえ方";
 
-        chordImage.innerHTML = generateChordSVG(chordName);
+        chordImage.src = `../static/chords/${chordName}.png`;
 
         document.getElementById("chordModal").classList.remove("hidden");
 

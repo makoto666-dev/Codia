@@ -15,14 +15,16 @@
       <div class="header-inner">
           <h1 class="app-title">Codia</h1>
           <nav>
-              <a href="home.html" class="link">←ホーム</a>
-              <a href="edit.html" class="link">編集モード→</a>
+              <a href="/" class="link">←ホーム</a>
+              <a href="/edit/{{ song[0] }}" class="link">編集モード→</a>
           </nav>
       </div>
    </header>
 
 
-   <h2 class="song-title">恋 / 星野源</h2>
+   <h2 class="song-title">
+        {{ song[1] }} / {{ song[2] }}
+   </h2>
 
    <div class="score-card" id="scoreContainer"></div>
 
@@ -39,8 +41,7 @@
         </div>
     </div>
 
-    <script src="chords/chords.js"></script>
-    <script src="view.js"></script>
+    <script src="../static/view.js"></script>
 
 </div>
 </body>

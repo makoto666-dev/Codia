@@ -22,17 +22,53 @@
 
    <main>
 
-      <a href="#" class="menu-button">コード表制作</a>
-      <a href="#" class="menu-button">ライブラリ</a>
+      <a href="#" id="createSongButton" class="menu-button">コード表制作</a>
+      <a href="/index" class="menu-button">ライブラリ</a>
+
+      
+      <div id="addSongModal" class="modal hidden">
+
+        <div class="modal-content">
+
+          <button id="closeModal">×</button>
+
+          <h2>曲登録</h2>
+
+          <form id="songForm">
+
+            <p>
+              曲名<br>
+              <input type="text" id="title" required>
+            </p>
+
+            <p>
+              アーティスト<br>
+              <input type="text" id="artist" required>
+            </p>
+
+            <button type="submit">登録</button>
+
+          </form>
+
+        </div>
+      </div>
+
 
       <section class="recent-section">
         
         <h2 class="recent-title">最近</h2>
+        
+        {% for song in songs %}
 
-        <a href="view.html" class="song-card">恋 / 星野源</a>
-        <a href="#" class="song-card">Tremolo / Chilli Beans.</a>
+        <a href="/view/{{ song[0] }}" class="song-card">
+          {{ song[1] }} / {{ song[2] }}
+        </a>
+        
+        {% endfor %}
 
       </section>
+
+      <script src="../static/home.js"></script>
 
   </main>
 

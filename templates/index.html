@@ -12,7 +12,7 @@
       <div class="header-inner">
           <h1 class="app-title">Codia</h1>
           <nav>
-              <a href="#" class="link">←ホーム</a>
+              <a href="/" class="link">←ホーム</a>
           </nav>
       </div>
    </header>
@@ -26,13 +26,13 @@
 
    <div class="song-list">
 
-       <div class="song-card" onclick="location.href='view.html'">
-           恋 / 星野源
-       </div>
+        {% for song in songs %}
 
-       <div class="song-card" onclick="location.href='view.html'">
-           Tremolo / Chilli Beans.
-       </div>
+        <a href="/view/{{ song[0] }}" class="song-card">
+           {{ song[1] }} / {{ song[2] }}
+        </a>
+
+        {% endfor %}
 
     </div>
 

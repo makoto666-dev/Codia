@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>曲登録テスト</title>
+</head>
+
+<body>
+
+<h2>曲登録テスト</h2>
+
+<form id="songForm">
+
+    <p>
+        曲名<br>
+        <input type="text" id="title" required>
+    </p>
+
+    <p>
+        アーティスト<br>
+        <input type="text" id="artist" required>
+    </p>
+
+    <button type="submit">
+        登録
+    </button>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+
+document.getElementById("songForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const title = document.getElementById("title").value;
+    const artist = document.getElementById("artist").value;
+
+    const response = await fetch("/songs",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            title:title,
+            artist:artist
+
+        })
+
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").textContent =
+        "登録成功！ Song ID = " + data.id;
+
+});
+
+</script>
+
+</body>
+</html>

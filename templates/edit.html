@@ -13,12 +13,14 @@
       <div class="header-inner"> 
           <h1 class="sub-title">Codia</h1>
           <nav>
-              <a href="view.html" class="link">←戻る</a>
+              <a href="/view/{{ song[0] }}" class="link">←戻る</a>
           </nav>
       </div>
    </header>
 
-   <h2 class="song-title">恋 / 星野源</h2>
+   <h2 class="song-title">
+        {{ song[1] }} / {{ song[2] }}
+   </h2>
 
    <div class="score-card" id="scoreContainer"></div>
 
@@ -40,7 +42,7 @@
 
    <button id="saveBtn">保存</button>
 
-   <script src="edit.js"></script>
+   <script src="../static/edit.js"></script>
 
 </div>
 </body>
