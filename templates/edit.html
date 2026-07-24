@@ -22,6 +22,15 @@
         {{ song[1] }} / {{ song[2] }}
    </h2>
 
+   <script id="scoreData" type="application/json">
+       {{ (song[3] or []) | tojson }}
+   </script>
+   <script>
+       const score = JSON.parse(document.getElementById("scoreData").textContent);
+   </script>
+
+   <input type="hidden" id="songId" value="{{ song[0] }}">
+
    <div class="score-card" id="scoreContainer"></div>
 
    <div id="selectModal" class="modal hidden">

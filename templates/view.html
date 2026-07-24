@@ -41,6 +41,13 @@
         </div>
     </div>
 
+    <script id="scoreData" type="application/json">
+       {{ (song[3] or []) | tojson }}
+    </script>
+    <script>
+       const score = JSON.parse(document.getElementById("scoreData").textContent);
+    </script>
+
     <script src="../static/view.js"></script>
 
 </div>

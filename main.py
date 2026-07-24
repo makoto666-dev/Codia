@@ -1,6 +1,7 @@
 #from flaskr import app
 from flask import Flask, render_template, request, jsonify
 import psycopg2
+import json
 
 app = Flask(__name__)
 
@@ -22,7 +23,7 @@ def edit(song_id):
 
   cur.execute(
     """
-      SELECT id, title, artist
+      SELECT id, title, artist, contents
       FROM songs
       WHERE id = %s;
     """, (song_id,)
@@ -47,7 +48,7 @@ def view(song_id):
 
   cur.execute(
     """
-      SELECT id, title, artist
+      SELECT id, title, artist, contents
       FROM songs
       WHERE id = %s;
     """, (song_id,)
@@ -98,6 +99,30 @@ def create_song():
   conn.close()
 
   return jsonify({"id": song_id})
+
+@app.route("/songs/<int:song_id>/contents", methods=["PUT"])
+def update_contents(song_id):
+   
+  data = request.get_json()
+  contents = json.dumps(data["contents"])
+
+  conn = connect_db()
+  cur = conn.cursor()
+
+  cur.execute(
+    """
+    UPDATE songs
+    SET contents = %s
+    WHERE id = %s;
+    """,
+    (contents, song_id))
+
+  conn.commit()
+
+  cur.close()
+  conn.close()
+
+  return jsonify({"message": "保存しました"})
 
 
 def connect_db():

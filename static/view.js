@@ -1,4 +1,3 @@
-const score = JSON.parse(localStorage.getItem("score")) || [];
 const scoreContainer = document.getElementById("scoreContainer");
 
 //保存したデータを順番に表示
@@ -12,8 +11,8 @@ function displayScore() {
         measure.className = "measure";
 
         measure.innerHTML = `
-            <div class="chord">${item.chord}</div>
-            <div class="lyric">${item.lyric}</div>
+            <div class="chord">${item.chord || ""}</div>
+            <div class="lyric">${item.lyric || ""}</div>
         `;
 
     scoreContainer.appendChild(measure);

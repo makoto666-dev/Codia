@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-const score = JSON.parse(localStorage.getItem("score")) || [];
 if(score.length === 0){
 
     score.push(
@@ -16,7 +15,7 @@ const grid = document.getElementById('chordGrid');
 const chordList = ["C", "D", "E", "F", "G", "A", "B", "Am", "Bm", "Cm", "Dm", "Em", "Fm", "Gm", ""];
 
 
-//関数：保存したデータを順番に表示する
+//関数：保存したデータscore→画面に順番に表示
 function displayScore() {
     scoreContainer.innerHTML = "";
 
@@ -38,6 +37,21 @@ function displayScore() {
     setupChordEvents();
 }
 
+//関数：画面の最新の内容を読み取り→scoreへ反映
+function updateScoreFromScreen() {
+    
+    const measures = document.querySelectorAll(".measure");
+
+    measures.forEach((measure, index) => {
+        score[index] = {
+            chord: measure.querySelector(".chord").textContent,
+            lyric: measure.querySelector(".lyric").textContent
+        };
+
+    });
+}
+
+//関数：コード名をクリックしたときの動作
 function setupChordEvents() {
 
     const chords = document.querySelectorAll('.chord.editable');
@@ -56,6 +70,7 @@ function setupChordEvents() {
     });
 }
 
+//関数：コード選択モーダルの画面中身
 function setupChordGrid(){
     grid.innerHTML = "";
 
@@ -77,6 +92,24 @@ function setupChordGrid(){
         grid.appendChild(btn);
 
     });
+}
+
+//関数：保存
+async function saveScore(songId) {
+    
+    await fetch(`/songs/${songId}/contents`, {
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            contents: score
+        })
+    });
+
+    alert("保存しました！");
 }
 
 displayScore();
@@ -101,6 +134,9 @@ document.getElementById("closeSelectModal").addEventListener("click", () => {
 //コードの追加
 document.getElementById("addMeasureBtn").addEventListener("click", () => {
     
+    //画面をsocoreに反映
+    updateScoreFromScreen();
+
     //小節を追加
     score.push({
         chord: "",
@@ -115,24 +151,11 @@ document.getElementById("addMeasureBtn").addEventListener("click", () => {
 //保存ボタンのクリックイベント
 document.getElementById('saveBtn').addEventListener('click', () => {
     
-    //データの保存
-    const measures = [];
+    updateScoreFromScreen();
+    const songId = document.getElementById("songId").value;
 
-    document.querySelectorAll(".measure").forEach(measure => {
-
-    const chordElement = measure.querySelector(".chord");
-    const lyricElement = measure.querySelector(".lyric");
-
-    measures.push({
-        chord: chordElement ? chordElement.textContent : "",
-        lyric: lyricElement ? lyricElement.textContent : ""
-    });
-    
-    });
-    
-    //ローカルストレージへの保存
-    localStorage.setItem("score", JSON.stringify(measures));
-    alert('保存しました');
+    //データベースsongsテーブルのcontentsを更新
+    saveScore(songId);
 }); 
 
 
