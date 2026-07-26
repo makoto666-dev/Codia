@@ -1,9 +1,145 @@
 #from flaskr import app
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, redirect
 import psycopg2
 import json
+from flask_login import UserMixin, LoginManager, login_user, logout_user, login_required, current_user
 
 app = Flask(__name__)
+app.config['SECRET_KEY'] = "secret_key" 
+
+login_manager = LoginManager()
+login_manager.init_app(app)
+#未ログインで@login_requiredがついたページにアクセスした場合のリダイレクト先
+login_manager.login_view = "login_page"
+
+class User(UserMixin):
+    def __init__(self, id, email):
+        self.id = id
+        self.email = email
+
+@app.route("/")
+def root():
+    return redirect("/login")
+
+@app.route("/signup", methods=["GET"])
+def signup_page():
+    return render_template("signup.html")
+
+@app.route("/login", methods=["GET"])
+def login_page():
+    return render_template("login.html")
+
+@app.route("/signup", methods=["POST"])
+def signup():
+    data = request.get_json()
+
+    email = data.get("email")
+    password = data.get("password")
+
+    conn = connect_db()
+    cur = conn.cursor()
+
+    # メールアドレス重複確認
+    cur.execute(
+      """
+      SELECT id
+      FROM users
+      WHERE email = %s;
+      """, (email,)
+    )
+
+    if cur.fetchone():
+        
+        cur.close()
+        conn.close()
+
+        return jsonify({"success": False, "message": "メールアドレスはすでに使用されています"}), 400
+
+    # 新規ユーザー作成
+    cur.execute(
+        """
+        INSERT INTO users (email, password)
+        VALUES (%s, %s)
+        RETURNING id, email;
+        """,
+        (email, password)
+    )
+
+    user = cur.fetchone()
+    conn.commit()
+
+    cur.close()
+    conn.close()
+
+    login_user(User(id=user[0], email=user[1]))
+
+    return jsonify({"success": True})
+
+@app.route("/login", methods=["POST"])
+def login():
+
+  data = request.get_json()
+
+  email = data.get("email")
+  password = data.get("password")
+
+  conn = connect_db()
+  cur = conn.cursor()
+
+  cur.execute(
+    """
+    SELECT id, email
+    FROM users
+    WHERE email = %s
+    AND password = %s;
+    """, (email, password)
+  )
+
+  user = cur.fetchone()
+
+  cur.close()
+  conn.close()
+
+  if user:
+    login_user(User(id=user[0], email=user[1]))
+
+    return jsonify({"success": True})
+
+  return jsonify({"success": False, "message": "Invalid email or password"}), 401
+
+@login_manager.user_loader
+def load_user(user_id):
+    
+    conn = connect_db()
+    cur = conn.cursor()
+
+    cur.execute(
+        """
+        SELECT id, email
+        FROM users
+        WHERE id = %s;
+        """, (user_id,)
+    )
+
+    user = cur.fetchone()
+
+    cur.close()
+    conn.close()
+
+    if user:
+        return User(id=user[0], email=user[1])
+    return None
+
+
+@app.route("/home")
+@login_required
+def home():
+   
+   songs = get_recent_songs()
+   return render_template(
+      'home.html',
+      songs=songs
+   )
 
 @app.route('/index')
 def index():
@@ -64,14 +200,6 @@ def view(song_id):
     song=song
   )
 
-@app.route("/")
-def home():
-   
-   songs = get_recent_songs()
-   return render_template(
-      'home.html',
-      songs=songs
-   )
 
 @app.route("/songs", methods=["POST"])
 def create_song():
@@ -89,7 +217,7 @@ def create_song():
     VALUES (%s, %s, %s)
     RETURNING id;
     """,
-    (1, title, artist)
+    (current_user.id, title, artist)
   )
   
   song_id = cur.fetchone()[0]
@@ -101,6 +229,7 @@ def create_song():
   return jsonify({"id": song_id})
 
 @app.route("/songs/<int:song_id>/contents", methods=["PUT"])
+@login_required
 def update_contents(song_id):
    
   data = request.get_json()
@@ -125,15 +254,6 @@ def update_contents(song_id):
   return jsonify({"message": "保存しました"})
 
 
-def connect_db():
-    conn = psycopg2.connect(
-        host="localhost",
-        database="codia",
-        user="postgres",
-        password="makoto88",
-    )
-    return conn
-
 def get_recent_songs():
    
    conn = connect_db()
@@ -143,9 +263,11 @@ def get_recent_songs():
       """
         SELECT id, title, artist
         FROM songs
+        WHERE user_id = %s
         ORDER BY created_at DESC
         LIMIT 3;
-      """
+      """,
+      (current_user.id,)
    )
 
    songs = cur.fetchall()
@@ -165,7 +287,8 @@ def get_all_songs():
         SELECT id, title, artist
         FROM songs
         ORDER BY created_at DESC;
-      """
+      """,
+      (current_user.id,)
    )
 
    songs = cur.fetchall()
@@ -174,6 +297,16 @@ def get_all_songs():
    conn.close()
 
    return songs
+
+
+def connect_db():
+    conn = psycopg2.connect(
+        host="localhost",
+        database="codia",
+        user="postgres",
+        password="makoto88",
+    )
+    return conn
 
 
 if __name__ == "__main__":

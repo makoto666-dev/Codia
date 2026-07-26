@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Codia</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+
+<body>
+
+  <header>
+      <div class="header-inner"> 
+          <nav>
+              <a href="/signup" class="link">新規登録</a>
+          </nav>
+      </div>
+  </header>
+
+  <form id="loginForm">
+
+    <label for="email">メールアドレス</label>
+    <input type="email" id="email" name="email" placeholder="メールアドレス" required>
+
+    <label for="password">パスワード</label>
+    <input type="password" id="password" name="password" placeholder="パスワード" required>
+
+    <button type="submit" class="btn">ログイン</button>
+
+  </form>
+
+  <p id="message"></p>
+  <script src="../static/login.js"></script>
+
+</body>
