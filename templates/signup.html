@@ -8,27 +8,41 @@
 
 <body>
 
-  <header>
-      <div class="header-inner"> 
-          <nav>
-              <a href="/login" class="link">ログイン</a>
-          </nav>
-      </div>
-  </header>
+  <div class="auth-page">
+    
+    <div class="logo-area">
+      <a href="/login">ログインはこちら</a>
+      <h1 class="logo">Codia</h1>
+    </div>
+    
+    <div class="form-area">
 
-  <form id="signupForm">
+      <form id="signupForm">
 
-    <label for="email">メールアドレス</label>
-    <input type="email" id="email" name="email" placeholder="メールアドレス" required>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
 
-    <label for="password">パスワード</label>
-    <input type="password" id="password" name="password" placeholder="パスワード" required>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
 
-    <button type="submit" class="btn">新規登録</button>
+        <div class="form-group">
+          <label for="password_confirm">Password (Confirm)</label>
+          <input type="password" id="password_confirm" name="password_confirm" required>
+        </div>
 
-  </form>
+        <button type="submit" class="auth-button">新規登録</button>
 
-  <p id="message"></p>
+      </form>
+    </div>
+
+    <p id="message"></p>
+
+  </div>
+
   <script src="../static/signup.js"></script>
 
 </body>

@@ -1,5 +1,7 @@
 body{
     margin: 0;
+    display: flex;
+    justify-content: center;
     min-height: 100vh;
 
     background:
@@ -25,7 +27,7 @@ h1, h2, p{
     width:100%;
     display:flex;
     justify-content:space-between;
-    aligin-items:center;
+    align-items:center;
 }
 
 .app-title{
@@ -35,11 +37,80 @@ h1, h2, p{
     margin-bottom: 20px;
 }
 
+.auth-page{
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-area{
+    width: 300px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.logo-area a{
+    color: #6b2d2d;
+    position: absolute;
+    top: 20px;
+    right:20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* タイトルロゴのスタイルを追加 */
+.logo{
+    text-align: center;
+    color: #6b2d2d;
+    font-weight: bold;
+    font-size: 64px;
+    margin:0;
+}
+
 .container{
+    width: 100%;
     max-width: 500px;
     margin: 0 auto;
     padding: 30px;
+    box-sizing: border-box;
 }
+
+.form-area{
+    width: 250px;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+/* 入力欄 */
+.form-group{
+    margin-bottom: 24px;
+}
+
+.form-group label{
+    display: block;
+    margin-bottom: 6px;
+    color: #6b2d2d;
+    font-size: 12px;
+}
+
+.form-group input{
+    width: 100%;
+    height: 34px;
+    padding: 5px;
+    box-sizing: border-box;
+
+    border: none;
+    background-color: white;
+}
+
+
 
 .sub-title{
     text-align: center;
@@ -49,6 +120,20 @@ h1, h2, p{
 
     margin-top: 10px;
     margin-bottom: 30px;
+}
+
+.auth-button{
+    display:block;
+    width:180px;
+    height:48px;
+    margin:35px auto 0;
+    border:none;
+    border-radius:999px;
+    background:#6b2d2d;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
 }
 
 .menu-button{

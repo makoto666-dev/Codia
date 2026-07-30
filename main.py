@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, jsonify, redirect
 import psycopg2
 import json
 from flask_login import UserMixin, LoginManager, login_user, logout_user, login_required, current_user
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = "secret_key" 
@@ -29,12 +30,18 @@ def signup_page():
 def login_page():
     return render_template("login.html")
 
+#ユーザー登録
 @app.route("/signup", methods=["POST"])
 def signup():
     data = request.get_json()
 
     email = data.get("email")
     password = data.get("password")
+    password_confirm = data.get("password_confirm")
+
+    # パスワードと確認用パスワードが一致するか確認
+    if password != password_confirm:
+        return jsonify({"success": False, "message": "パスワードが一致しません"}), 400
 
     conn = connect_db()
     cur = conn.cursor()
@@ -55,6 +62,9 @@ def signup():
 
         return jsonify({"success": False, "message": "メールアドレスはすでに使用されています"}), 400
 
+    #パスワードをハッシュ化
+    hashed_password = generate_password_hash(password)
+
     # 新規ユーザー作成
     cur.execute(
         """
@@ -62,7 +72,7 @@ def signup():
         VALUES (%s, %s)
         RETURNING id, email;
         """,
-        (email, password)
+        (email, hashed_password)
     )
 
     user = cur.fetchone()
@@ -75,6 +85,7 @@ def signup():
 
     return jsonify({"success": True})
 
+#ログイン画面
 @app.route("/login", methods=["POST"])
 def login():
 
@@ -88,11 +99,10 @@ def login():
 
   cur.execute(
     """
-    SELECT id, email
+    SELECT id, email, password
     FROM users
-    WHERE email = %s
-    AND password = %s;
-    """, (email, password)
+    WHERE email = %s;
+    """, (email,)
   )
 
   user = cur.fetchone()
@@ -100,12 +110,18 @@ def login():
   cur.close()
   conn.close()
 
-  if user:
+  if user and check_password_hash(user[2], password):
     login_user(User(id=user[0], email=user[1]))
 
     return jsonify({"success": True})
 
   return jsonify({"success": False, "message": "Invalid email or password"}), 401
+
+@app.route("/logout")
+@login_required
+def logout():
+    logout_user()
+    return redirect("/login")
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -142,6 +158,7 @@ def home():
    )
 
 @app.route('/index')
+@login_required
 def index():
 
   songs = get_all_songs()
@@ -152,6 +169,7 @@ def index():
   )
 
 @app.route("/edit/<int:song_id>")
+@login_required
 def edit(song_id):
   
   conn = connect_db()
@@ -177,6 +195,7 @@ def edit(song_id):
 
 
 @app.route("/view/<int:song_id>")
+@login_required
 def view(song_id):
   
   conn = connect_db()
@@ -286,6 +305,7 @@ def get_all_songs():
       """
         SELECT id, title, artist
         FROM songs
+        WHERE user_id = %s
         ORDER BY created_at DESC;
       """,
       (current_user.id,)
