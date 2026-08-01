@@ -221,6 +221,7 @@ def view(song_id):
 
 
 @app.route("/songs", methods=["POST"])
+@login_required
 def create_song():
    
   data = request.get_json()
