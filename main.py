@@ -1,4 +1,5 @@
 #from flaskr import app
+import os
 from flask import Flask, render_template, request, jsonify, redirect
 import psycopg2
 import json
@@ -12,6 +13,11 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 #未ログインで@login_requiredがついたページにアクセスした場合のリダイレクト先
 login_manager.login_view = "login_page"
+
+def connect_db():
+    # 環境変数からDB接続情報を取得する
+    conn = psycopg2.connect(os.environ.get('DATABASE_URL'))
+    return conn
 
 class User(UserMixin):
     def __init__(self, id, email):
@@ -323,14 +329,14 @@ def get_all_songs():
    return songs
 
 
-def connect_db():
-    conn = psycopg2.connect(
-        host="localhost",
-        database="codia",
-        user="postgres",
-        password="makoto88",
-    )
-    return conn
+# def connect_db():
+    # conn = psycopg2.connect(
+        # host="localhost",
+        # database="codia",
+        # user="postgres",
+        # password="makoto88",
+    # )
+    # return conn
 
 
 if __name__ == "__main__":
