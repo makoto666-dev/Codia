@@ -1,7 +1,9 @@
 const scoreContainer = document.getElementById("scoreContainer");
+const displayColumns = Number(document.getElementById("displayColumns").value);
 
 //保存したデータを順番に表示
 function displayScore() {
+    scoreContainer.style.gridTemplateColumns = `repeat(${displayColumns}, 1fr)`;
     scoreContainer.innerHTML = "";
 
     score.forEach(item => {

@@ -13,12 +13,21 @@ if(score.length === 0){
 const scoreContainer = document.getElementById("scoreContainer");
 const grid = document.getElementById('chordGrid');
 const chordList = ["C", "D", "E", "F", "G", "A", "B", "Am", "Bm", "Cm", "Dm", "Em", "Fm", "Gm", ""];
+const displayColumns = Number(document.getElementById("displayColumns").value);
+const select = document.getElementById("displayColumnSelect");
 
+select.value = displayColumns;
+
+select.addEventListener("change", () => {
+    scoreContainer.style.gridTemplateColumns = `repeat(${select.value}, 1fr)`;
+});
 
 //関数：保存したデータscore→画面に順番に表示
 function displayScore() {
+    
+    scoreContainer.style.gridTemplateColumns = `repeat(${displayColumns}, 1fr)`;
     scoreContainer.innerHTML = "";
-
+    
     score.forEach(item => {
         
         const measure = document.createElement("div");
@@ -105,7 +114,8 @@ async function saveScore(songId) {
         },
 
         body: JSON.stringify({
-            contents: score
+            contents: score,
+            display_columns: Number(select.value)
         })
     });
 

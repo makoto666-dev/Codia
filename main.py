@@ -177,7 +177,7 @@ def edit(song_id):
 
   cur.execute(
     """
-      SELECT id, title, artist, contents
+      SELECT id, title, artist, contents, display_columns
       FROM songs
       WHERE id = %s;
     """, (song_id,)
@@ -203,7 +203,7 @@ def view(song_id):
 
   cur.execute(
     """
-      SELECT id, title, artist, contents
+      SELECT id, title, artist, contents, display_columns
       FROM songs
       WHERE id = %s;
     """, (song_id,)
@@ -227,17 +227,18 @@ def create_song():
   data = request.get_json()
   title = data["title"]
   artist = data["artist"]
+  display_columns = data["display_columns"]
 
   conn = connect_db()
   cur = conn.cursor()
 
   cur.execute(
      """
-    INSERT INTO songs (user_id, title, artist)
-    VALUES (%s, %s, %s)
+    INSERT INTO songs (user_id, title, artist, display_columns)
+    VALUES (%s, %s, %s, %s)
     RETURNING id;
     """,
-    (current_user.id, title, artist)
+    (current_user.id, title, artist, display_columns)
   )
   
   song_id = cur.fetchone()[0]
@@ -254,6 +255,7 @@ def update_contents(song_id):
    
   data = request.get_json()
   contents = json.dumps(data["contents"])
+  display_columns = data["display_columns"]
 
   conn = connect_db()
   cur = conn.cursor()
@@ -261,10 +263,11 @@ def update_contents(song_id):
   cur.execute(
     """
     UPDATE songs
-    SET contents = %s
+    SET contents = %s,
+        display_columns = %s
     WHERE id = %s;
     """,
-    (contents, song_id))
+    (contents, display_columns, song_id))
 
   conn.commit()
 

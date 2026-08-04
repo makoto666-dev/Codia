@@ -7,6 +7,7 @@ document.getElementById("songForm").addEventListener("submit", async function(e)
 
     const title = document.getElementById("title").value;
     const artist = document.getElementById("artist").value;
+    const displayColumns = Number(document.getElementById("displayColumns").value);
 
     const response = await fetch("/songs",{
 
@@ -19,7 +20,8 @@ document.getElementById("songForm").addEventListener("submit", async function(e)
         body:JSON.stringify({
 
             title:title,
-            artist:artist
+            artist:artist,
+            display_columns:displayColumns
 
         })
 
