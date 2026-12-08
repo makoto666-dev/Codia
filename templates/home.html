@@ -65,14 +65,35 @@
       <section class="recent-section">
         
         <h2 class="recent-title">最近</h2>
-        
-        {% for song in songs %}
 
-        <a href="/view/{{ song[0] }}" class="song-card">
-          {{ song[1] }} / {{ song[2] }}
-        </a>
-        
-        {% endfor %}
+        <div class="song-list" id="songList">
+      
+          {% for song in songs %}
+
+          <a href="/view/{{ song[0] }}" class="song-card" data-title="{{ song[1] }}" data-artist="{{ song[2] }}">
+            <div class="song-info">
+              <p class="song-title">{{ song[1] }}</p>
+              <p class="song-artist">{{ song[2] }}</p>
+            </div>
+
+            <span class="card-arrow">→</span>
+          
+          </a>
+
+          {% endfor %}
+
+        </div>
+
+        <!-- 曲が登録されていない場合 -->
+        {% if not songs %}
+        <div class="empty-state">
+
+            <div class="empty-icon">♬</div>
+            <h2>登録された曲がありません。</h2>
+            <p>まずは曲を登録してみましょう！</p>
+
+        </div>
+        {% endif %}
 
       </section>
 

@@ -19,22 +19,96 @@
 
    <h2 class="sub-title">コード表一覧</h2>
 
-   <select>
-       <option>曲名（昇順）</option>
-       <option>曲名（降順）</option>
-   </select>
+    <div class="library-controls">
 
-   <div class="song-list">
+        <!-- 曲検索 -->
+        <input type="text" id="songSearch" placeholder="曲名・アーティストで検索">
 
+        <!-- 並び替え -->
+        <select id="sortSelect">
+            <option value="titleAsc">曲名（昇順）</option>
+            <option value="titleDesc">曲名（降順）</option>
+            <option value="artistAsc">アーティスト（昇順）</option>
+            <option value="artistDesc">アーティスト（降順）</option>
+        </select>
+
+    </div>
+
+    <div class="song-list" id="songList">
+        
         {% for song in songs %}
 
-        <a href="/view/{{ song[0] }}" class="song-card">
-           {{ song[1] }} / {{ song[2] }}
+        <a href="/view/{{ song[0] }}" class="song-card" data-title="{{ song[1] }}" data-artist="{{ song[2] }}">
+           <div class="song-info">
+               <p class="song-title">{{ song[1] }}</p>
+               <p class="song-artist">{{ song[2] }}</p>
+           </div>
+
+           <span class="card-arrow">→</span>
+           
         </a>
 
         {% endfor %}
 
     </div>
 
+    <!-- 曲が登録されていない場合 -->
+    {% if not songs %}
+        <div class="empty-state">
+
+            <div class="empty-icon">♬</div>
+            <h2>登録された曲がありません。</h2>
+            <p>まずは曲を登録してみましょう！</p>
+
+            <a href="#" id="createSongButton" class="add-song-button">＋ 曲を追加する</a>
+
+        </div>
+    {% endif %}
+
+    <!-- 検索結果がない場合 -->
+    <p id="noResults" class="empty-state" hidden>
+        該当する曲が見つかりませんでした。
+    </p>
+
+    <!-- 曲登録モーダル -->
+    <div id="addSongModal" class="modal hidden">
+        <div class="modal-content">
+
+            <button id="closeModal">×</button>
+
+            <h2>曲登録</h2>
+
+            <form id="songForm">
+
+                <p>
+                    曲名<br>
+                    <input type="text" id="title" required>
+                </p>
+
+                <p>
+                    アーティスト<br>
+                    <input type="text" id="artist" required>
+                </p>
+
+                <p>
+                    1行の表示数<br>
+                    <select id="displayColumns" required>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4" selected>4</option>
+                    </select>
+                </p>
+
+                <button type="submit">登録</button>
+
+            </form>
+
+        </div>
+    </div>
+
 </div>
+
+<script src="{{ url_for('static', filename='home.js') }}"></script>
+<script src="{{ url_for('static', filename='index.js') }}"></script>
+
 </body>
