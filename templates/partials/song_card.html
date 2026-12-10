@@ -1,0 +1,33 @@
+{% for song in songs %}
+
+  <div class="song-card" data-song-id="{{ song[0] }}" data-title="{{ song[1] }}" data-artist="{{ song[2] }}">
+    
+      <!-- 曲を開くリンク -->
+      <a href="/view/{{ song[0] }}" class="song-link">
+          <div class="song-info">
+              <p class="song-card-title">{{ song[1] }}</p>
+              <p class="song-card-artist">{{ song[2] }}</p>
+          </div>
+
+      </a>
+
+      <!-- 操作メニュー -->
+      <div class="song-actions">
+          <button type="button" class="song-menu-button">
+              <span></span>
+              <span></span>
+              <span></span>
+          </button>
+
+          <!-- 操作メニュー -->
+            <div class="song-action-menu hidden">
+                <button type="button" class="delete-song-button">
+                    <span>削除</span>
+                </button>
+            </div>
+      </div>
+
+  </div>
+  
+
+{% endfor %}

@@ -5,6 +5,9 @@ import psycopg2
 import json
 from flask_login import UserMixin, LoginManager, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
+from dotenv import load_dotenv
+
+load_dotenv()  # .envファイルの内容を環境変数に読み込む
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = "secret_key" 
@@ -254,6 +257,36 @@ def create_song():
   conn.close()
 
   return jsonify({"id": song_id})
+
+#曲削除
+@app.route("/songs/<int:song_id>", methods=["DELETE"])
+@login_required
+def delete_song(song_id):
+  conn = connect_db()
+  cur = conn.cursor()
+
+  cur.execute(
+    """
+    DELETE FROM songs
+    WHERE id = %s
+      AND user_id = %s;
+    """,
+    (song_id, current_user.id)
+  )
+
+  deleted_count = cur.rowcount
+
+  conn.commit()
+  cur.close()
+  conn.close()
+
+  if deleted_count == 0:
+      return jsonify({
+        "success": False,
+        "message": "曲が見つからないか、削除する権限がありません。"
+      }), 404
+
+  return jsonify({"success": True, "message": "削除しました"})
 
 @app.route("/songs/<int:song_id>/contents", methods=["PUT"])
 @login_required

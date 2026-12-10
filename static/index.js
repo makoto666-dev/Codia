@@ -4,15 +4,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('songSearch');
     const songCards = document.querySelectorAll('.song-card');
     const noResults = document.getElementById('noResults');
-    // 並び替え用のHTML要素を取得
-    const sortSelect = document.getElementById('sortSelect');
-    const songList = document.getElementById('songList');
 
     // 検索欄に入力されたときの処理
     searchInput.addEventListener('input', () => {
 
         // 入力された文字を取得
-        const keyword = searchInput.value.toLowerCase();
+        const keyword = searchInput.value.toLowerCase().trim();
 
         // 該当する曲の数
         let visibleCount = 0;
@@ -23,13 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const title = card.dataset.title.toLowerCase();
             const artist = card.dataset.artist.toLowerCase();
 
-            // 検索文字が含まれているか判定
-            const isMatch =
+            // 検索文字が空の場合は全て表示
+            const isMatch = keyword === '' ||
                 title.includes(keyword) ||
                 artist.includes(keyword);
 
-            // 表示・非表示を切り替える
-            card.style.display = isMatch ? 'flex' : 'none';
+            // 曲カードの表示・非表示
+            card.classList.toggle('hidden', !isMatch);
 
             if (isMatch) {
                 visibleCount++;
@@ -37,8 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // 検索結果が0件ならメッセージを表示
-        noResults.hidden = visibleCount > 0;
+        noResults.classList.toggle('hidden', visibleCount > 0);
     });
+
+    // 並び替え用のHTML要素を取得
+    const sortSelect = document.getElementById('sortSelect');
+    const songList = document.getElementById('songList');
 
     // 並び替えが選択されたときの処理
     sortSelect.addEventListener('change', () => {
@@ -82,5 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     });
+
+    
 
 });

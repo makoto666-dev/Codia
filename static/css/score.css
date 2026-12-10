@@ -1,0 +1,71 @@
+.song-title{
+    text-align: center;
+    color: #6b2d2d;
+    font-weight: bold;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.score-card{
+    
+    background-color: #fff;
+    border-radius: 12px;
+
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.measure{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 80px;
+}
+
+.lyric{
+    margin-top: 15px;
+    color: #6b2d2d;
+    font-size: 20px;
+}
+
+.chord{
+
+    display: inline-block;
+
+    background-color: #6b2d2d;
+    color: #fff;
+
+    padding: 8px 20px;
+    border-radius: 5px;
+
+    text-align: center;
+
+    min-width: 40px;
+    min-height: 25px;
+
+    cursor: pointer;
+}
+
+.editable{
+    cursor: pointer;
+}
+
+.editable-lyric{
+    cursor:text;
+    padding:5px;
+    border-radius:5px;
+    min-width:20px;
+}
+
+.editable-lyric:hover{
+    background:#f7f3e4
+}
+
+.editable-lyric:focus{
+    background:#fff8dc;
+    outline:2px solid #6b2d2d;
+}

@@ -1,0 +1,234 @@
+.sub-title{
+    text-align: center;
+    color: #6b2d2d;
+    font-weight: bold;
+    font-size: 28px;
+
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.menu-button{
+    display:block;
+
+    width:240px;
+    margin:20px auto;
+
+    padding:18px;
+
+    border:none;
+    border-radius:30px;
+
+    background:#6b2d2d;
+    color:white;
+
+    text-align:center;
+    text-decoration:none;
+
+    font-size:22px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.recent-section{
+    margin-top:60px;
+}
+
+.recent-title{
+    color:#6b2d2d;
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+.song-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #fff;
+    color: #6b2d2d;
+
+    border-radius: 12px;
+
+    padding: 20px 24px;
+    margin-bottom: 16px;
+
+    transition: 0.2s;
+}
+
+.song-card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(107, 45, 45, 0.12);
+}
+
+.song-link{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+
+    color: inherit;
+    text-decoration: none;
+
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.song-actions {
+    position: relative;
+    flex-shrink: 0;
+    margin-left: 16px;
+}
+
+.song-action-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+
+    width: 140px;
+    padding: 6px;
+
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    z-index: 10;
+}
+
+.delete-song-button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #b83232;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.delete-song-button:hover {
+    background-color: #f5eeee;
+}
+
+.song-menu-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    cursor: pointer;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    border-radius: 50%;
+}
+
+.song-menu-button span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #6b2d2d;
+}
+
+.song-menu-button:hover {
+    background-color: #f5eeee;
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.song-card-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.song-card-artist {
+    font-size: 14px;
+    color: #887777;
+}
+
+.library-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+#songSearch {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 14px;
+}
+
+#sortSelect {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    color: #6b2d2d;
+    cursor: pointer;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #6b2d2d;
+
+    padding: 60px 20px;
+    margin: 30px auto;
+}
+
+.empty-icon {
+    font-size: 72px;
+    color: #6b2d2d;
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.empty-state h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #777;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.add-song-button {
+    display: inline-block;
+    background-color: #6b2d2d;
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+.add-song-button:hover {
+    background-color: #854343;
+    transform: translateY(-2px);
+}
